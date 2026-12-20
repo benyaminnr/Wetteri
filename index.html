@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wetteri</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <span>🌤️</span>
+            <h1>Wetteri</h1>
+        </div>
+
+        <div class="location">
+            📍 Hannover
+            <span>⌄</span>
+        </div>
+    </header>
+
+    <!-- DASHBOARD PAGE -->
+    <main class="dashboard" id="dashboard-page">
+
+        <section class="weather-card">
+            <div class="weather-icon">🌤️</div>
+
+            <div class="temperature">
+                <h2 id="dashboard-temperature">8°C</h2>
+                <p>Partly cloudy</p>
+            </div>
+
+            <button class="details-button" onclick="showPage('weather')">
+                <span>▥</span>
+                Weather Details →
+            </button>
+        </section>
+
+        <div class="content-grid">
+
+            <section class="avatars">
+
+                <div class="avatar-card">
+                    <span class="time-label">Now</span>
+
+                    <div class="avatar">
+                        <img id="now-avatar"
+                             src="images/avatar1_mild.png"
+                             alt="Current avatar">
+                    </div>
+
+                    <span class="temp-label" id="now-temperature">8°C</span>
+                </div>
+
+                <div class="avatar-card">
+                    <span class="time-label">Later</span>
+
+                    <div class="avatar">
+                        <img id="later-avatar"
+                             src="images/avatar1_winter.png"
+                             alt="Future avatar">
+                    </div>
+
+                    <span class="temp-label" id="later-temperature">3°C</span>
+                </div>
+
+            </section>
+
+            <section class="recommendations">
+
+                <div class="recommendation-card"
+                     onclick="showPage('backpack')">
+
+                    <span class="recommendation-icon">🎒</span>
+
+                    <div>
+                        <h3>Smart Backpack</h3>
+                        <p>Recommended items for today</p>
+                    </div>
+
+                    <span class="arrow">›</span>
+                </div>
+
+                <div class="recommendation-card alert"
+                     onclick="showPage('alert')">
+
+                    <span class="recommendation-icon">⚠️</span>
+
+                    <div>
+                        <h3>Road & Ice Alert</h3>
+                        <p>Slippery roads possible!</p>
+                    </div>
+
+                    <span class="arrow">›</span>
+                </div>
+
+            </section>
+        </div>
+
+        <button class="avatar-button" onclick="showPage('avatar')">
+            👤 Change Avatar →
+        </button>
+
+    </main>
+
+
+    <!-- CHANGE AVATAR PAGE -->
+    <section id="avatar-page" class="sub-page" style="display: none;">
+
+        <div class="page-header">
+            <button onclick="showPage('dashboard')">‹ Back</button>
+            <h2>Change Avatar</h2>
+        </div>
+
+        <div class="avatar-selection">
+
+            <h2>Choose your avatar:</h2>
+
+            <div class="avatar-options">
+
+                <div class="avatar-option selected"
+                     onclick="selectAvatar(1)"
+                     id="option-1">
+
+                    <img src="images/avatar1_face.png" alt="Avatar 1">
+                    <div class="radio-circle"></div>
+                </div>
+
+                <div class="avatar-option"
+                     onclick="selectAvatar(2)"
+                     id="option-2">
+
+                    <img src="images/avatar2_face.png" alt="Avatar 2">
+                    <div class="radio-circle"></div>
+                </div>
+
+                <div class="avatar-option"
+                     onclick="selectAvatar(3)"
+                     id="option-3">
+
+                     <img src="images/avatar3_face_fixed.png" alt="Avatar 3">
+                    <div class="radio-circle"></div>
+                </div>
+
+            </div>
+
+            <button class="save-button" onclick="saveAvatar()">
+                Save
+            </button>
+
+            <p id="save-message"></p>
+
+        </div>
+    </section>
+
+
+    <!-- WEATHER DETAILS PAGE -->
+    <section id="weather-page" class="sub-page" style="display: none;">
+
+        <div class="page-header">
+            <button onclick="showPage('dashboard')">‹ Back</button>
+            <h2>Weather Details</h2>
+        </div>
+
+        <!-- CURRENT WEATHER -->
+        <div class="weather-details-card">
+
+            <div class="weather-main">
+                <div class="weather-icon-large">🌤️</div>
+
+                <div>
+                    <h2 id="details-temperature">8°C</h2>
+                    <p id="weather-description">Partly cloudy</p>
+                </div>
+            </div>
+
+            <div class="weather-extra">
+
+                <p>🌡️ Feels like:
+                    <strong id="feels-like">6°C</strong>
+                </p>
+
+                <p>💧 Humidity:
+                    <strong id="humidity">70%</strong>
+                </p>
+
+                <p>🌬️ Wind:
+                    <strong id="wind-speed">12 km/h</strong>
+                </p>
+
+            </div>
+        </div>
+
+        <!-- WEATHER CHARTS -->
+        <div class="weather-charts">
+
+            <div class="chart-card">
+                <h3>Temperature (°C)</h3>
+
+                <div class="chart-placeholder">
+                    <p>Hourly temperature forecast</p>
+                    <span>TO BE IMPLEMENTED</span>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Rain Probability (%)</h3>
+
+                <div class="chart-placeholder">
+                    <p>Hourly rain forecast</p>
+                    <span>TO BE IMPLEMENTED</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- WEATHER SUMMARY -->
+        <div class="weather-summary">
+
+            <div class="summary-card">
+                💧 Humidity
+                <strong id="humidity-summary">70%</strong>
+            </div>
+
+            <div class="summary-card">
+                🌬️ Wind
+                <strong id="wind-summary">12 km/h</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROAD & ICE ALERT PAGE -->
+    <section id="alert-page" class="sub-page" style="display: none;">
+
+        <div class="page-header">
+            <button onclick="showPage('dashboard')">‹ Back</button>
+            <h2>Road & Ice Alert</h2>
+        </div>
+
+        <!-- ICE WARNING -->
+        <div class="ice-warning">
+
+            <div class="warning-icon">⚠️</div>
+
+            <div class="warning-text">
+                <h2>Ice warning!</h2>
+                <p id="ice-warning-message">
+                    Slippery roads possible. Please be careful!
+                </p>
+            </div>
+
+            <div class="ice-icon">❄️</div>
+
+        </div>
+
+        <!-- CYCLISTS AND DRIVERS -->
+        <div class="alert-categories">
+
+            <div class="alert-card">
+
+                <div class="alert-card-header">
+                    🚲
+                    <h3>For Cyclists</h3>
+                </div>
+
+                <div class="alert-card-content">
+                    <p>❄️ Higher risk of slipping.</p>
+                    <p>Use extra caution!</p>
+                </div>
+
+            </div>
+
+            <div class="alert-card">
+
+                <div class="alert-card-header">
+                    🚗
+                    <h3>For Drivers</h3>
+                </div>
+
+                <div class="alert-card-content">
+                    <p>❄️ Roads may be icy.</p>
+                    <p>Drive slower and keep distance!</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="implementation-note">
+            Advanced road condition detection:
+            TO BE IMPLEMENTED
+        </p>
+
+    </section>
+    <!-- SMART BACKPACK PAGE -->
+    <section id="backpack-page" class="sub-page" style="display: none;">
+
+        <div class="page-header">
+            <button onclick="showPage('dashboard')">‹ Back</button>
+            <h2>Smart Backpack</h2>
+        </div>
+
+        <!-- BACKPACK INTRODUCTION -->
+        <div class="backpack-intro">
+
+            <div class="backpack-icon">🎒</div>
+
+            <div>
+                <h2>Recommended items for today</h2>
+                <p>Based on the current weather in Hannover.</p>
+            </div>
+
+        </div>
+
+        <!-- RECOMMENDED ITEMS -->
+        <div class="backpack-items">
+
+            <div class="backpack-item">
+                <div class="item-icon">☂️</div>
+                <h3>Umbrella</h3>
+            </div>
+
+            <div class="backpack-item">
+                <div class="item-icon">🧥</div>
+                <h3>Light Jacket</h3>
+            </div>
+
+            <div class="backpack-item">
+                <div class="item-icon">🕶️</div>
+                <h3>Sunglasses</h3>
+            </div>
+
+            <div class="backpack-item">
+                <div class="item-icon">🌞</div>
+                <h3>Sunscreen</h3>
+            </div>
+
+        </div>
+
+        <p class="implementation-note">
+            Automatic item recommendations:
+            TO BE IMPLEMENTED
+        </p>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
